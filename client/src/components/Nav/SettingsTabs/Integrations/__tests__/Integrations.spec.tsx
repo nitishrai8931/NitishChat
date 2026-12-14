@@ -49,6 +49,7 @@ jest.mock('~/data-provider', () => ({
 jest.mock('~/data-provider/Events', () => ({
   useEventSetupAccess: () => mockState.access,
   useEventSetupConnections: () => ({ isInitialLoading: false, data: mockState.list }),
+  useEventSources: () => ({ data: { sources: [{ id: 's1' }, { id: 's2' }] } }),
   useEventDeadLetters: () => mockState.letters,
   useEventTokenMutations: () => ({ remove: { isLoading: false, isError: false } }),
   useEventSetupMutations: () => ({ install: {}, mark: {}, remove: {} }),
@@ -69,8 +70,13 @@ jest.mock('~/components/Nav/Settings/ConnectedAccounts', () => ({
 }));
 jest.mock('~/components/Channels/discord/Settings', () => () => <p data-testid="discord" />);
 jest.mock('~/components/Channels/Workspaces', () => () => <div data-testid="slack-row" />);
+jest.mock(
+  '../Webhooks',
+  () =>
+    ({ open }: { open: boolean }) =>
+      open ? <div data-testid="sources" /> : null,
+);
 jest.mock('~/components/Events/Letters', () => () => <div data-testid="letters" />);
-jest.mock('~/components/Events/Sources', () => () => <div data-testid="sources" />);
 
 function renderList(store = createStore()) {
   return render(
@@ -141,7 +147,7 @@ describe('Integrations', () => {
       (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
     const connected = text('com_ui_integrations_connected');
     const available = text('com_ui_integrations_available');
-    for (const key of ['com_ui_pr_provider_github', 'octocat']) {
+    for (const key of ['com_ui_pr_provider_github', 'octocat', 'com_ui_events_provider_webhooks']) {
       expect(before(connected, text(key))).toBe(true);
       expect(before(text(key), available)).toBe(true);
     }
