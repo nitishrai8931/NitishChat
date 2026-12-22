@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="https://librechat.ai">
-    <img src="client/public/assets/logo.svg" height="256">
-  </a>
-  <h1 align="center">
-    <a href="https://librechat.ai">LibreChat</a>
-  </h1>
+  <img src="client/public/assets/logo.svg" height="160" alt="NitishChat logo">
+  <h1 align="center">NitishChat</h1>
 </p>
+
+<p align="center"><strong>A personal, self-hosted AI chat distribution by Nitish Rai, built from <a href="https://github.com/LibreChat-AI/LibreChat">LibreChat</a>.</strong></p>
+
+This repository keeps the upstream MIT license and credits LibreChat and its contributors.
 
 <p align="center">
   <strong>English</strong> ·
